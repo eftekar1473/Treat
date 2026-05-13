@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ice Cream Question 🍦</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(135deg,#ffd6e7,#ffe9b6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:white;
+      border-radius:25px;
+      padding:30px 25px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      position:relative;
+    }
+
+    .icecream{
+      width:140px;
+      margin-bottom:15px;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    h1{
+      font-size:28px;
+      margin-bottom:25px;
+      color:#ff4d8d;
+    }
+
+    .btn-area{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      border:none;
+      padding:14px 28px;
+      border-radius:50px;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      position:absolute;
+    }
+
+    #yesBtn{
+      background:#ff4d8d;
+      color:white;
+      left:50%;
+      transform:translateX(-50%);
+      top:10px;
+    }
+
+    #noBtn{
+      background:#6ccf6c;
+      color:white;
+      left:50%;
+      transform:translateX(-50%);
+      top:70px;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .message{
+      font-size:24px;
+      color:#ff4d8d;
+      margin-top:15px;
+      line-height:1.5;
+    }
+
+    .loading{
+      font-size:22px;
+      color:#ff4d8d;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink{
+      50%{
+        opacity:0.4;
+      }
+    }
+
+    @media(max-width:480px){
+
+      h1{
+        font-size:24px;
+      }
+
+      button{
+        padding:12px 22px;
+        font-size:16px;
+      }
+
+      .icecream{
+        width:120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="card" id="page1">
+
+    <img 
+      class="icecream"
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdad33ElWaGZUiFEPs9b3ExZCUjgKdeYw1Vg&s"
+      alt="ice cream"
+    >
+
+    <h1>Ice Cream Khabi? 🍦</h1>
+
+    <div class="btn-area">
+      <button id="yesBtn">Yes 😋</button>
+      <button id="noBtn">No 🙂</button>
+    </div>
+
+  </div>
+
+
+  <!-- PAGE 2 -->
+  <div class="card hidden" id="page2">
+
+    <img 
+      class="icecream"
+      src="https://cdn-icons-png.flaticon.com/512/3081/3081986.png"
+      alt="ice cream"
+    >
+
+    <h1>Beshi Ice Cream Khaite Mon Chacche? 🍨</h1>
+
+    <div class="btn-area">
+      <button id="onlyYes">Yes 😍</button>
+    </div>
+
+  </div>
+
+
+  <!-- PAGE 3 -->
+  <div class="card hidden" id="page3">
+
+    <img 
+      class="icecream"
+      src="https://cdn-icons-png.flaticon.com/512/3081/3081986.png"
+      alt="ice cream"
+    >
+
+    <h1>Age Promise Kor 😌<br>Amake Ekta GF Khuje Dibi?</h1>
+
+    <div class="btn-area">
+      <button id="promiseBtn">Promise 🤝</button>
+      <button id="notPromiseBtn">Not Promise 😶</button>
+    </div>
+
+  </div>
+
+
+  <!-- FINAL -->
+  <div class="card hidden" id="finalPage">
+    <h1 class="loading">Wait Kor... 😎</h1>
+
+    <p class="message" id="finalMessage"></p>
+  </div>
+
+
+  <script>
+
+    // PAGE 1 BUTTONS
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+    const finalPage = document.getElementById("finalPage");
+    const finalMessage = document.getElementById("finalMessage");
+
+    // YES BUTTON RUNS AWAY
+    function moveButton(button){
+
+      const maxX = window.innerWidth - button.offsetWidth - 20;
+      const maxY = window.innerHeight - button.offsetHeight - 20;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      button.style.position = "fixed";
+      button.style.left = randomX + "px";
+      button.style.top = randomY + "px";
+    }
+
+    yesBtn.addEventListener("mouseover", () => {
+      moveButton(yesBtn);
+    });
+
+    yesBtn.addEventListener("touchstart", () => {
+      moveButton(yesBtn);
+    });
+
+    // NO CLICK -> PAGE 2
+    noBtn.addEventListener("click", () => {
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+    });
+
+
+    // PAGE 2
+    document.getElementById("onlyYes").addEventListener("click", () => {
+      page2.classList.add("hidden");
+      page3.classList.remove("hidden");
+    });
+
+
+    // PAGE 3
+    const promiseBtn = document.getElementById("promiseBtn");
+    const notPromiseBtn = document.getElementById("notPromiseBtn");
+
+    // NOT PROMISE BUTTON RUNS AWAY
+    notPromiseBtn.addEventListener("mouseover", () => {
+      moveButton(notPromiseBtn);
+    });
+
+    notPromiseBtn.addEventListener("touchstart", () => {
+      moveButton(notPromiseBtn);
+    });
+
+    // PROMISE CLICK
+    promiseBtn.addEventListener("click", () => {
+
+      page3.classList.add("hidden");
+      finalPage.classList.remove("hidden");
+
+      setTimeout(() => {
+        finalMessage.innerHTML =
+          "Good 😌<br><br>Tik ace kawabo ja 🍦";
+      }, 2000);
+
+    });
+
+  </script>
+<footer style="
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  z-index: 999;
+">
+  <div class="flex flex-col items-center gap-2 sm:flex-row sm:justify-between sm:w-full">
+    
+    <p style="
+      font-size: 13px;
+      color: rgba(0,0,0,0.6);
+      font-weight: 500;
+    ">
+      © 2026 Tahashin. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+</body>
+
+</html>
